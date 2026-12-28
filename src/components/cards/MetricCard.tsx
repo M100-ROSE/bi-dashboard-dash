@@ -4,14 +4,32 @@ interface MetricCardProps {
   title: string;
   value: string | number;
   delta?: string;
+  deltaPositivo?: boolean;
 }
 
-export const MetricCard: React.FC<MetricCardProps> = ({ title, value, delta }) => {
+export const MetricCard: React.FC<MetricCardProps> = ({
+  title,
+  value,
+  delta,
+  deltaPositivo,
+}) => {
   return (
-    <div style={{ padding: '16px', border: '1px solid #ddd', borderRadius: '8px' }}>
+    <div className="metric-card">
       <h3>{title}</h3>
-      <p>{value}</p>
-      {delta && <small>{delta}</small>}
+      <p className="valor">{value}</p>
+      {delta && (
+        <small
+          className={`delta ${
+            deltaPositivo === undefined
+              ? ''
+              : deltaPositivo
+                ? 'positivo'
+                : 'negativo'
+          }`}
+        >
+          {delta}
+        </small>
+      )}
     </div>
   );
 };
